@@ -85,7 +85,7 @@ services:
     name: roister-frontend
     runtime: static
     rootDir: frontend
-    buildCommand: npm ci --include=dev && npx prisma generate && npm run build
+    buildCommand: npm ci --include=dev && npm run build
     staticPublishPath: dist
     routes:
       - type: rewrite
