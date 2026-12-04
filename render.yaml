@@ -6,7 +6,7 @@ services:
     runtime: node
     plan: free
     rootDir: backend
-    buildCommand: npm ci && npx prisma generate && npm run build
+    buildCommand: npm ci --include=dev && npx prisma generate && npm run build
     startCommand: npx prisma migrate deploy && node dist/server.js
     healthCheckPath: /api/health
     envVars:
@@ -85,7 +85,7 @@ services:
     name: roister-frontend
     runtime: static
     rootDir: frontend
-    buildCommand: npm ci && npm run build
+    buildCommand: npm ci --include=dev && npx prisma generate && npm run build
     staticPublishPath: dist
     routes:
       - type: rewrite
